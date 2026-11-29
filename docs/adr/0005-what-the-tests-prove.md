@@ -27,7 +27,8 @@ secret's ARN; it does not compare it with a literal string.
 
 ## Consequences
 
-- A pull request gets feedback in about two minutes.
+- A pull request gets feedback in about a minute: the jobs run in parallel, and the
+  slowest is validation.
 - Quotas, regional SKU availability, subscription feature flags (AKS host encryption
   needs `EncryptionAtHost` registered) and API enablement are only found on a real
   apply. A scheduled apply-and-destroy in a sandbox account per cloud is on the

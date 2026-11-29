@@ -113,7 +113,9 @@ Some of the properties the tests pin:
 - The Argo CD cluster Secret carries the labels and revision annotation the fleet
   selects on, and the right keyless auth config per cloud.
 
-Trivy passes with one documented exception, AZU-0067. It asks for a disk encryption
+tflint passes with one documented exception: no `prevent_destroy` on the Key Vault,
+because purge protection already makes deletion recoverable. Trivy passes with one
+documented exception, AZU-0067. It asks for a disk encryption
 set, which does not apply to ephemeral OS disks; host encryption covers those. During
 development Trivy also caught a project-wide GKE admin grant. It is now RBAC on one
 cluster ([ADR 0002](docs/adr/0002-no-static-credentials.md)).
