@@ -35,6 +35,10 @@ resource "azurerm_federated_identity_credential" "workload" {
 # RBAC-mode vault, reachable only through a private endpoint in the cluster's VNet.
 # Terraform creates the vault and its access, never the secret value: an operator sets
 # it with `az keyvault secret set --name llm-gateway`, so it never enters state.
+# No prevent_destroy: purge protection with 90-day soft delete already keeps a deleted
+# vault and its secrets recoverable, and prevent_destroy would block tearing down dev
+# environments.
+# tflint-ignore: azurerm_resources_missing_prevent_destroy
 resource "azurerm_key_vault" "this" {
   name                          = local.key_vault_name
   location                      = azurerm_resource_group.this.location
